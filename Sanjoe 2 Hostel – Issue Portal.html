@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanjoe 2 Hostel – Issue Portal</title>
+<meta name="claude:search" content="Complaint and issue tracking portal for Sanjoe 2 Hostel, RSET Kakkanad. Residents submit issues about food, rooms, furniture, bathrooms and services; the warden sees them ranked from highly concerning to minor and updates their status. Similar to a helpdesk ticket board.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--mut:#6b6a64;--bd:#e2e0d8;--ac:#1f5eff;--c:#c62828;--h:#e65100;--m:#b8860b;--l:#2e7d32;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141413;--card:#1e1e1c;--tx:#eeede8;--mut:#9a988f;--bd:#33322e;--ac:#6c93ff;--c:#ef6a6a;--h:#ff9a4d;--m:#e0b13c;--l:#5fbf6a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141413;--card:#1e1e1c;--tx:#eeede8;--mut:#9a988f;--bd:#33322e;--ac:#6c93ff;--c:#ef6a6a;--h:#ff9a4d;--m:#e0b13c;--l:#5fbf6a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:0}.sub{color:var(--mut);margin:2px 0 16px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+.go{margin-top:14px;width:100%;padding:11px;border:0;border-radius:10px;background:var(--ac);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sum div{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:8px;text-align:center;font-size:12px;color:var(--mut);cursor:pointer}
+.sum b{display:block;font-size:20px}
+.iss{border-left:5px solid var(--bd)}
+.iss.P3{border-left-color:var(--c)}.iss.P2{border-left-color:var(--h)}.iss.P1{border-left-color:var(--m)}.iss.P0{border-left-color:var(--l)}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.P3 .tag{color:var(--c)}.P2 .tag{color:var(--h)}.P1 .tag{color:var(--m)}.P0 .tag{color:var(--l)}
+.t{font-weight:600;margin:0}.meta{font-size:12px;color:var(--mut);margin:4px 0}
+.d{margin:6px 0;white-space:pre-wrap;word-break:break-word}
+.act{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.act button,.act select{width:auto;padding:5px 10px;font-size:13px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;cursor:pointer}
+.done{opacity:.55}
+.msg{color:var(--mut);text-align:center;padding:24px}
+.ok{color:var(--l);margin-top:10px;display:none}
+.filt{display:flex;gap:8px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Sanjoe 2 Hostel – Issue Portal</h1>
+<p class="sub">RSET, Kakkanad · Report a problem. The warden's office sees issues ranked by urgency.</p>
+<div class="tabs"><button id="tS" class="on">Report an issue</button><button id="tV">All issues</button></div>
+
+<section id="pS">
+<div class="card">
+<label>Issue title *</label><input id="title" maxlength="90" placeholder="e.g. No water in 2nd floor bathroom">
+<div class="row">
+<div><label>Category *</label><select id="cat"></select></div>
+<div><label>How serious is it? *</label><select id="sev">
+<option value="3">Critical – safety / health risk</option>
+<option value="2">High – affects daily life</option>
+<option value="1" selected>Medium – needs fixing soon</option>
+<option value="0">Low – minor inconvenience</option></select></div>
+</div>
+<div class="row">
+<div><label>Room / Block / Floor</label><input id="room" maxlength="40" placeholder="e.g. B-214"></div>
+<div><label>Your name (optional)</label><input id="name" maxlength="40" placeholder="Leave blank to stay anonymous"></div>
+</div>
+<label>Describe the problem *</label><textarea id="desc" maxlength="800" placeholder="What is wrong, since when, how many people are affected?"></textarea>
+<button class="go" id="send">Submit issue</button>
+<div class="ok" id="ok">Submitted. The warden's office will see it in the ranked list.</div>
+</div>
+</section>
+
+<section id="pV" hidden>
+<div class="sum" id="sum"></div>
+<div class="filt"><select id="fc"></select><select id="fs"><option value="open">Open only</option><option value="all">All statuses</option><option value="Resolved">Resolved</option></select></div>
+<div id="list"><div class="msg">Loading…</div></div>
+</section>
+</div>
+
+<script>
+const CATS=["Food / Mess","Room","Furniture","Bathroom / Toilet","Water / Electricity","Wi-Fi / Internet","Cleanliness / Pest","Safety / Security","Staff / Services","Other"];
+const BOOST={"Safety / Security":30,"Water / Electricity":15,"Food / Mess":10,"Cleanliness / Pest":8};
+const SEV=[10,30,60,100],BAND=["Minor","Moderate","Serious","Highly concerning"];
+const STAT=["New","In progress","Resolved"];
+const $=id=>document.getElementById(id);
+let db=null,issues=[],canManage=false,voted=new Set();
+try{voted=new Set(JSON.parse(localStorage.getItem("v2")||"[]"))}catch(e){}
+for(const id of["cat","fc"]){const s=$(id);if(id==="fc")s.add(new Option("All categories",""));CATS.forEach(c=>s.add(new Option(c,c)))}
+function score(i){return SEV[i.sev]+(BOOST[i.cat]||0)+Math.min(i.votes||0,10)*3}
+function band(i){const s=score(i);return s>=100?3:s>=60?2:s>=30?1:0}
+function show(v){$("pS").hidden=v;$("pV").hidden=!v;$("tS").classList.toggle("on",!v);$("tV").classList.toggle("on",v)}
+$("tS").onclick=()=>show(false);$("tV").onclick=()=>show(true);
+$("fc").onchange=$("fs").onchange=render;
+
+$("send").onclick=async()=>{
+ const title=$("title").value.trim(),desc=$("desc").value.trim();
+ if(!title||!desc){alert("Please fill in the title and description.");return}
+ if(!db){alert("Portal is still connecting. Try again in a moment.");return}
+ const id="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+ const o={title,desc,cat:$("cat").value,sev:+$("sev").value,room:$("room").value.trim(),name:$("name").value.trim(),status:"New",votes:0,created:Date.now()};
+ try{await db.collection("issues").doc(id).set(o);["title","desc","room"].forEach(k=>$(k).value="");$("ok").style.display="block";setTimeout(()=>$("ok").style.display="none",4000)}
+ catch(e){alert("Could not submit. Please try again.")}
+};
+
+function render(){
+ const fc=$("fc").value,fs=$("fs").value;
+ const c=[0,0,0,0];issues.filter(i=>i.status!=="Resolved").forEach(i=>c[band(i)]++);
+ $("sum").innerHTML="";
+ [3,2,1,0].forEach(b=>{const d=document.createElement("div");d.innerHTML="<b></b>";d.firstChild.textContent=c[b];d.append(BAND[b]);$("sum").append(d)});
+ let a=issues.filter(i=>(!fc||i.cat===fc)&&(fs==="all"||(fs==="open"?i.status!=="Resolved":i.status===fs)));
+ a.sort((x,y)=>(x.status==="Resolved")-(y.status==="Resolved")||score(y)-score(x)||x.created-y.created);
+ const L=$("list");L.innerHTML="";
+ if(!a.length){L.innerHTML='<div class="msg">No issues to show.</div>';return}
+ a.forEach(i=>{
+  const b=band(i),el=document.createElement("div");
+  el.className="card iss P"+b+(i.status==="Resolved"?" done":"");
+  const top=document.createElement("div");top.className="top";
+  const t=document.createElement("p");t.className="t";t.textContent=i.title;
+  const g=document.createElement("span");g.className="tag";g.textContent=BAND[b];
+  top.append(t,g);
+  const m=document.createElement("div");m.className="meta";
+  m.textContent=[i.cat,i.room||null,i.name||"Anonymous",new Date(i.created).toLocaleDateString("en-IN"),i.status].filter(Boolean).join(" · ");
+  const d=document.createElement("div");d.className="d";d.textContent=i.desc;
+  const ac=document.createElement("div");ac.className="act";
+  const v=document.createElement("button");v.textContent="+1 Me too ("+(i.votes||0)+")";v.disabled=voted.has(i.id);
+  v.onclick=async()=>{voted.add(i.id);try{localStorage.setItem("v2",JSON.stringify([...voted]))}catch(e){}
+   try{await db.collection("issues").doc(i.id).update({votes:(i.votes||0)+1})}catch(e){}};
+  ac.append(v);
+  if(canManage){
+   const s=document.createElement("select");STAT.forEach(x=>s.add(new Option(x,x)));s.value=i.status;
+   s.onchange=()=>db.collection("issues").doc(i.id).update({status:s.value});
+   const x=document.createElement("button");x.textContent="Delete";
+   x.onclick=()=>{if(i._c){db.collection("issues").doc(i.id).delete();return}i._c=1;x.textContent="Tap again to confirm";setTimeout(()=>{i._c=0;x.textContent="Delete"},3000)};
+   ac.append(s,x);
+  }
+  el.append(top,m,d,ac);L.append(el);
+ });
+}
+
+(async()=>{
+ try{
+  const u=await claude.use("user");canManage=u?(await u.canEdit()):false;
+  db=await claude.use("db");
+  if(!db){$("list").innerHTML='<div class="msg">Sign in to claude.ai to use the portal.</div>';return}
+  db.collection("issues").onSnapshot(s=>{issues=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{$("list").innerHTML='<div class="msg">Could not load issues.</div>'});
+ }catch(e){$("list").innerHTML='<div class="msg">Could not connect.</div>'}
+})();
+</script>
+</body>
+</html>
